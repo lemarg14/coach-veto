@@ -1,0 +1,1 @@
+{"name":"coach-velo","private":true,"type":"module","scripts":{"test":"node tests/coach.test.js && node tests/voix.test.js"}}

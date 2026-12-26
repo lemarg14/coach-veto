@@ -1,0 +1,26 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Coach vélo</title>
+<script>if(/iPhone/.test(navigator.userAgent)&&location.search!=="?plan")location.replace("ride.html"+location.hash)</script><link rel="icon" href="icon.svg"><link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css"></head><body>
+<div class="plan">
+<div class="side">
+  <div class="head"><h1>Coach vélo</h1><p>Prépare ta sortie ici, le coach t'accompagne sur l'iPhone.</p></div>
+  <section><h2>Départ</h2>
+    <form id="sf" class="row"><label>Adresse ou commune<input id="q" autocomplete="off" placeholder="Caen, Juaye-Mondaye…"></label><button>Chercher</button></form>
+    <ul id="res" class="res"></ul><p class="hint">Ou clique sur la carte : le premier clic pose le départ, les suivants tracent la route.</p></section>
+  <section><h2>Boucle automatique</h2>
+    <div class="row"><label>Distance (km)<input id="lkm" type="number" min="8" max="200" value="35"></label>
+    <label>Direction<select id="ldir"><option value="0">Nord</option><option value="45">Nord-est</option><option value="90">Est</option><option value="135">Sud-est</option><option value="180" selected>Sud</option><option value="225">Sud-ouest</option><option value="270">Ouest</option><option value="315">Nord-ouest</option></select></label></div>
+    <div class="row" style="margin-top:10px"><button id="loop" class="main">Proposer une boucle</button></div></section>
+  <section><h2>Type de route</h2><select id="prof-sel" aria-label="Type de route"></select>
+    <div class="row" style="margin-top:10px"><button id="undo">Annuler le dernier point</button><button id="close">Revenir au départ</button><button id="clear">Effacer</button></div><p id="err" class="err" role="alert"></p></section>
+  <section><h2>Séance</h2><div id="ses" class="ses"></div></section>
+  <section><h2>Ton profil</h2><div class="row"><label>Poids (kg)<input id="weight" type="number" min="35" max="180"></label><label>Allure facile, sur plat (km/h)<input id="cruise" type="number" min="12" max="42" step="0.5"></label></div>
+    <p class="hint">L'allure que tu tiens en solo, sans vent, en pouvant discuter. Tout le coaching se règle dessus. La séance « Test 20 minutes » l'affine.</p></section>
+  <section><h2>Parcours enregistrés</h2><ul id="saved" class="saved"></ul></section>
+</div>
+<div class="stage"><div id="map"></div>
+  <div class="dock"><div class="stats"><span><b class="num" id="s-km">0</b><small>km</small></span><span><b class="num" id="s-up">0</b><small>m de dénivelé</small></span><span><b class="num" id="s-t">0 h 00</b><small>estimé</small></span>
+    <span class="acts"><button id="save" disabled>Enregistrer</button><button id="gpx" disabled>GPX</button><button id="simu" disabled>Simuler la sortie</button><button id="send" class="main" disabled>Envoyer sur l'iPhone</button></span></div>
+    <div id="prof" class="prof"></div><div class="key" id="key" hidden><span><i style="background:var(--s1)"></i>montée 3 à 5 %</span><span><i style="background:var(--s2)"></i>5 à 8 %</span><span><i style="background:var(--s3)"></i>plus de 8 %</span><span>En bas : place approximative des exercices, plus foncé = plus dur</span></div></div></div>
+</div>
+<dialog id="dlg"><h2>Envoyer sur l'iPhone</h2><p id="dlg-t"></p><div id="qr"></div><div class="row"><button id="copy">Copier le lien</button><button id="x" class="main">Fermer</button></div></dialog>
+<script src="vendor/leaflet.js"></script><script src="vendor/qrcode.js"></script><script type="module" src="js/planner.js"></script></body></html>

@@ -1,0 +1,40 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><title>Coach vélo, sortie</title>
+<link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Coach vélo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css"></head><body class="ride">
+<main id="setup" class="scr setup">
+  <h1 id="r-name">Coach vélo</h1><p id="r-info" role="status">Chargement…</p><div id="s-prof" class="prof" style="height:90px"></div>
+  <button id="resume" class="big" hidden>Reprendre la sortie en cours</button>
+  <button id="start" class="main big" disabled>Démarrer</button>
+  <p id="home" class="note" hidden></p>
+  <h2>Choisir un parcours</h2>
+  <div class="pair"><button id="scan">Scanner le QR code</button><button id="paste">Coller le lien</button></div>
+  <div id="cam" hidden><video id="vid" playsinline muted style="width:100%;border-radius:8px;margin-top:10px"></video><button id="camx" style="width:100%">Fermer la caméra</button></div>
+  <div class="pair" style="margin-top:14px"><label>Boucle depuis ici (km)<input id="lkm" type="number" inputmode="numeric" min="8" max="200" value="30"></label><label>Direction<select id="ldir"><option value="0">Nord</option><option value="90">Est</option><option value="180" selected>Sud</option><option value="270">Ouest</option></select></label></div>
+  <button id="loop" style="width:100%">Proposer une boucle</button><p id="r-err" role="alert" style="color:#ff9b85"></p>
+  <ul id="lib" class="saved"></ul>
+  <h2>Son et Spotify</h2>
+  <p>Lance ta musique dans Spotify, reviens ici, puis appuie. Le son doit baisser quand le coach parle, et remonter tout seul.</p>
+  <div class="pair"><button id="tv">Tester la voix</button><button id="th">Tester les encouragements</button></div>
+  <label style="margin-top:14px">Type de voix<select id="mode"><option value="tel">Voix du téléphone, la musique baisse</option><option value="duck">Voix studio, la musique baisse</option><option value="pause">Voix studio, la musique se met en pause</option></select></label>
+  <div id="tel"><label>Voix du téléphone<select id="voice"></select></label></div>
+  <div id="studio" hidden><label>Voix studio<select id="svoice"></select></label><label>Code d'accès<input id="code" type="password" autocomplete="off"></label><p id="st-m" class="hint" role="status"></p></div>
+  <label>Le coach parle<select id="talk"><option value="discret">Peu : l'essentiel</option><option value="normal">Normalement</option><option value="bavard">Beaucoup</option></select></label>
+  <h2>Séance et profil</h2><label>Séance<select id="sess"></select></label>
+  <div class="pair"><label>Poids (kg)<input id="weight" type="number" inputmode="decimal" min="35" max="180"></label><label>Allure facile (km/h)<input id="cruise" type="number" inputmode="decimal" min="12" max="42" step="0.5"></label></div>
+  <p class="note">Garde cette page ouverte pendant la sortie : si l'iPhone se verrouille, le GPS s'arrête. Pour le mettre dans la poche, utilise le bouton « Poche » : écran noir, le coach continue.</p>
+  <p><label>Importer un fichier GPX<input id="file" type="file" accept=".gpx,application/gpx+xml,text/xml"></label></p><p><a href="index.html?plan" style="color:var(--yellow)">Ouvrir le planificateur complet</a></p>
+  <div id="hist"></div>
+</main>
+<main id="go" hidden>
+  <div id="sim" hidden>Simulation <button data-x="1">×1</button><button data-x="5">×5</button><button data-x="20">×20</button></div>
+  <div class="cap" id="cap"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="arr"/></svg><div><b class="num" id="n-m"></b><br><span id="n-t">Recherche du GPS…</span></div></div>
+  <div class="dash"><div><b class="num" id="spd">0</b><small>km/h</small></div><div><small>objectif</small><b class="num" id="tgt">–</b><small id="slope"></small></div></div>
+  <div class="blk"><div class="r"><span id="b-n"></span><b class="num" id="b-t"></b></div><div class="bar"><i id="b-b"></i></div></div>
+  <div id="rmap"></div><div id="rprof"></div>
+  <div class="info"><span><b id="i-km">0</b> km</span><span><b id="i-left">0</b> km restants</span><span>moy. <b id="i-avg">0</b></span><span id="i-time">0:00</span></div>
+  <div id="msg" aria-live="polite"></div>
+  <div class="btns"><button id="hard">Trop<br>dur</button><button id="easy">Trop<br>facile</button><button id="rep">Répète</button><button id="pk">Poche</button><button id="end">Finir</button></div>
+</main>
+<main id="done" class="scr setup" hidden></main>
+<div id="pocket" hidden><div>Écran verrouillé, le coach continue.<br>Appuie 2 secondes pour revenir.</div></div>
+<audio id="au" preload="none"></audio>
+<script src="vendor/leaflet.js"></script><script type="module" src="js/ride.js"></script></body></html>
