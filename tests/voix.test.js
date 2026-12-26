@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import { GET } from '../api/voix.js';
+const call = (q, code) => GET(new Request('https://x/api/voix' + q, { headers: code ? { 'x-code': code } : {} }));
+assert.equal((await call('')).status, 503);
+process.env.ELEVENLABS_API_KEY = 'cle-test'; process.env.VOIX_CODE = 'abc';
+assert.equal((await call('?v=hugo&m=hype&t=Allez')).status, 401);
+assert.equal((await call('', 'abc')).status, 200);
+let sent; globalThis.fetch = async (u, o) => { sent = { u, ...o, body: JSON.parse(o.body) }; return new Response('mp3', { status: 200 }); };
+const r = await call('?v=hugo&m=hype&t=' + encodeURIComponent('Allez, tu es à 24 !'), 'abc');
+assert.equal(r.status, 200); assert.equal(sent.body.text, 'Allez, tu es à 24 !'); assert.equal(sent.headers['xi-api-key'], 'cle-test');
+assert.equal((await call('?v=pirate&m=hype&t=a', 'abc')).status, 400);
+assert.equal((await call('?v=hugo&m=hype&t=' + 'a'.repeat(500), 'abc')).status, 400);
+console.log('voix OK');
